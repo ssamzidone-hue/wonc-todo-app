@@ -49,9 +49,23 @@ body {
 }
 
 .masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 28px;
   margin-bottom: 40px;
+}
+
+.current-time {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.18em;
+  line-height: 1;
 }
 
 .eyebrow {
@@ -346,6 +360,11 @@ h1 {
   h1 {
     font-size: 28px;
     letter-spacing: 0.28em;
+  }
+
+  .current-time {
+    font-size: 20px;
+    margin-bottom: 2px;
   }
 
   .layout {

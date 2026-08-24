@@ -8,6 +8,7 @@ const todoList = document.getElementById("todo-list");
 const emptyState = document.getElementById("empty-state");
 const addForm = document.getElementById("add-form");
 const titleInput = document.getElementById("todo-title");
+const currentTime = document.getElementById("current-time");
 
 let viewYear;
 let viewMonth;
@@ -229,8 +230,25 @@ addForm.addEventListener("submit", (event) => {
   render();
 });
 
+function formatClock(date) {
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+}
+
+function tickClock() {
+  const now = new Date();
+  currentTime.textContent = formatClock(now);
+  currentTime.dateTime = now.toISOString();
+
+  const highlighted = document.querySelector(".day-cell.today");
+  if (highlighted && highlighted.dataset.date !== toDateKey(now)) {
+    renderCalendar();
+  }
+}
+
 const today = startOfToday();
 viewYear = today.getFullYear();
 viewMonth = today.getMonth();
 selectedDate = toDateKey(today);
 render();
+tickClock();
+setInterval(tickClock, 1000);
