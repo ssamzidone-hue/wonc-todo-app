@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODAY</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="masthead">
+        <p class="eyebrow">Office Calendar</p>
+        <h1>TODAY</h1>
+      </header>
+
+      <main class="layout">
+        <section class="calendar-panel" aria-label="월간 캘린더">
+          <div class="calendar-nav">
+            <button type="button" id="prev-month" class="nav-btn" aria-label="이전 달">
+              ‹
+            </button>
+            <h2 id="month-label" class="month-label"></h2>
+            <button type="button" id="next-month" class="nav-btn" aria-label="다음 달">
+              ›
+            </button>
+          </div>
+          <div class="weekday-row" aria-hidden="true">
+            <span>월</span>
+            <span>화</span>
+            <span>수</span>
+            <span>목</span>
+            <span>금</span>
+            <span>토</span>
+            <span>일</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid" role="grid"></div>
+        </section>
+
+        <section class="day-panel" aria-label="선택한 날짜의 할일">
+          <div class="day-header">
+            <p class="eyebrow">Selected</p>
+            <h2 id="selected-date-label"></h2>
+          </div>
+
+          <form id="add-form" class="add-form">
+            <label class="sr-only" for="todo-title">할일 제목</label>
+            <input
+              id="todo-title"
+              name="title"
+              type="text"
+              placeholder="할일을 입력하세요"
+              autocomplete="off"
+              maxlength="80"
+              required
+            />
+            <fieldset class="priority-fieldset">
+              <legend class="sr-only">우선순위</legend>
+              <label class="priority-option">
+                <input type="radio" name="priority" value="normal" checked />
+                <span>일반</span>
+              </label>
+              <label class="priority-option urgent">
+                <input type="radio" name="priority" value="urgent" />
+                <span>긴급</span>
+              </label>
+            </fieldset>
+            <button type="submit" class="add-btn">추가</button>
+          </form>
+
+          <ul id="todo-list" class="todo-list"></ul>
+          <p id="empty-state" class="empty-state">이 날짜에는 할일이 없습니다.</p>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
